@@ -18,7 +18,6 @@ Use the directory below to navigate through the architectural blueprints, payloa
 * **[Testing Matrix](Testing-Matrix):** Integration mapping, procedural system setups, expected endpoint outcomes, and validation test paths.
 * **[Architecture Map](Architecture-Map):** Operational structural boundaries, structural flow diagrams, and internal messaging paths.
 * **[Component Maintenance Guide](Component-Maintenance-Guide):** Installation instructions, dependency syncing tools, and service startup operations for all stacks.
-* **[Data Layer Schema Reference](Data-Layer-Schema-Reference):** Complete API payload data structure definitions, data management rules, and structural type specifications.
 
 ## Core Component Maintainers
 
