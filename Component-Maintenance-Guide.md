@@ -11,7 +11,7 @@ To build and maintain this multi-language project, install the following environ
 # 2. Frontend Core Configuration
 
 * **System Maintainer:** ForRealScam
-* **Technology Stack:** React / Next.js
+* **Technology Stack:** React
 
 The frontend layer handles:
 
