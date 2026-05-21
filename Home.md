@@ -35,3 +35,12 @@ To spin up a complete sandbox environment locally, initialize the components seq
 2. Spin up the authority boundary controllers.
 3. Launch the Axum-backed real-time state listeners.
 4. Bind the client-side frontend dev platform.
+
+
+
+## TEAM: SKILLED GAPPED
+Kristupas Paulauskas
+Lukas Dargevicius
+Gustas Sadbaras
+Augustas Radvilas
+Karolis Sakalys
