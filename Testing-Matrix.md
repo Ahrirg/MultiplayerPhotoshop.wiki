@@ -65,31 +65,31 @@ Tests run with **Vitest + @testing-library/react**. Run with `npm test` in each 
 ### 1. Initialization and Core Setup
 | Step | Expected Outcome | Actual Outcome |
 | :--- | :--- | :--- |
-| Start Database Server | Service responds on `http://127.0.0.1:8000/health` with HTTP 200. | ✅ Confirmed as expected |
-| Start Authority Server | Service responds on `http://127.0.0.1:8000/status`. Logs confirm active proxying to DB. | ✅ Confirmed as expected |
-| Start Session Server | Server binds to specified port (e.g., 3000) and returns string payload from `GET /`. | ✅ Confirmed as expected |
-| Run Frontend Dev Build | Application compiles without errors and serves client on `http://localhost:3000`. | ✅ Confirmed as expected |
+| Start Database Server | Service responds on `http://127.0.0.1:8000/health` with HTTP 200. | ✅ Works as expected |
+| Start Authority Server | Service responds on `http://127.0.0.1:8000/status`. Logs confirm active proxying to DB. | ✅ Works as expected |
+| Start Session Server | Server binds to specified port (e.g., 3000) and returns string payload from `GET /`. | ✅ Works as expected |
+| Run Frontend Dev Build | Application compiles without errors and serves client on `http://localhost:3000`. | ✅ Works as expected |
  
 ### 2. Session Lifecycle and Player Management
 | Step | Expected Outcome | Actual Outcome |
 | :--- | :--- | :--- |
-| Request session creation | `POST /session/create` returns a valid `LiveSession` object with status `waiting` and a specific `session_id`. | ✅ Confirmed as expected |
-| Add Guest Player | `POST /session/{session_id}/join` with `guest_name` succeeds. User appears in the `players` array via `GET /session/{session_id}`. | ✅ Confirmed as expected |
-| Add Registered Player | `POST /session/{session_id}/join` with `user_id` succeeds. Database increments active session count for player profile. | ✅ Confirmed as expected |
-| Establish WebSocket Link | Client successfully connects to `ws://{host}:{port}/websockets/mousepointers`. Heartbeat frames begin processing. | ✅ Confirmed as expected |
+| Request session creation | `POST /session/create` returns a valid `LiveSession` object with status `waiting` and a specific `session_id`. | ✅ Works as expected |
+| Add Guest Player | `POST /session/{session_id}/join` with `guest_name` succeeds. User appears in the `players` array via `GET /session/{session_id}`. | ✅ Works as expected |
+| Add Registered Player | `POST /session/{session_id}/join` with `user_id` succeeds. Database increments active session count for player profile. | ✅ Works as expected |
+| Establish WebSocket Link | Client successfully connects to `ws://{host}:{port}/websockets/mousepointers`. Heartbeat frames begin processing. | ✅ Works as expected |
  
 ### 3. Gameplay Mechanics (In-Game Realtime Sync)
 | Step | Expected Outcome | Actual Outcome |
 | :--- | :--- | :--- |
-| Move mouse cursor | Mouse coordinate frames propagate across the active WebSocket network to all linked peers. | ✅ Confirmed as expected |
-| Commit canvas updates | Drawing states route over `/websockets/canvas`. Canvas payload becomes accessible at `/api/canvas/history`. | ✅ Confirmed as expected |
-| Assign Imposter Role | `PATCH /session/{session_id}/players/{player_id}` updates database role key to `imposter`. Imposter client hides game topic. | ✅ Confirmed as expected |
-| Synchronize Image Canvas | `PATCH /session/{session_id}/current-image` links image file. `GET /session/{session_id}/current-image` streams file payload back. | ✅ Confirmed as expected |
+| Move mouse cursor | Mouse coordinate frames propagate across the active WebSocket network to all linked peers. | ✅ Works as expected |
+| Commit canvas updates | Drawing states route over `/websockets/canvas`. Canvas payload becomes accessible at `/api/canvas/history`. | ✅ Works as expected |
+| Assign Imposter Role | `PATCH /session/{session_id}/players/{player_id}` updates database role key to `imposter`. Imposter client hides game topic. | ✅ Works as expected |
+| Synchronize Image Canvas | `PATCH /session/{session_id}/current-image` links image file. `GET /session/{session_id}/current-image` streams file payload back. | ✅ Works as expected |
  
 ### 4. Game Termination and Cleanup
 | Step | Expected Outcome | Actual Outcome |
 | :--- | :--- | :--- |
-| Trigger Game Finish (User) | `POST /session/{session_id}/finish` with `winner_user_id` updates the persistent historical record. User profile wins counter increases by 1. | ✅ Confirmed as expected |
-| Trigger Game Finish (Guest) | `POST /session/{session_id}/finish` with `winner_guest_name` updates record. User profile database table wins value remains unchanged. | ✅ Confirmed as expected |
-| Graceful Shutdown | Token container completes execution. `axum::serve` unbinds gracefully after expiration threshold matches `game_end` timestamp. | ✅ Confirmed as expected |
+| Trigger Game Finish (User) | `POST /session/{session_id}/finish` with `winner_user_id` updates the persistent historical record. User profile wins counter increases by 1. | ✅ Works as expected |
+| Trigger Game Finish (Guest) | `POST /session/{session_id}/finish` with `winner_guest_name` updates record. User profile database table wins value remains unchanged. | ✅ Works as expected |
+| Graceful Shutdown | Token container completes execution. `axum::serve` unbinds gracefully after expiration threshold matches `game_end` timestamp. | ✅ Works as expected |
  
