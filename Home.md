@@ -39,8 +39,8 @@ To spin up a complete sandbox environment locally, initialize the components seq
 
 
 ## TEAM: SKILLED GAPPED
-Kristupas Paulauskas
-Lukas Dargevicius
-Gustas Sadbaras
-Augustas Radvilas
-Karolis Sakalys
+- Kristupas Paulauskas
+- Lukas Dargevičius
+- Gustas Šadbaras
+- Augustas Radvilas
+- Karolis Šakalys
